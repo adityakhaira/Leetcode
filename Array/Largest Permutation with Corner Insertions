@@ -1,0 +1,29 @@
+class Solution {
+  public:
+    vector<int> largestPermutation(vector<int> &arr) {
+        // code here
+       deque<int> res;
+       
+       for(int i : arr)
+       {
+           if(res.empty()){
+           res.push_back(i);
+           continue;
+           }
+           
+           if(res[0]>i)
+           res.push_back(i);
+           
+           else
+           res.push_front(i);
+           
+         
+       }
+       
+       
+       vector<int> v(res.begin(), res.end());
+       
+       return v;
+        
+    }
+};
